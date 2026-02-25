@@ -1,10 +1,18 @@
-﻿using FilmesMoura1.WebAPI.Interfaces;
+﻿using FilmesMoura1.WebAPI.BdContextFilme;
+using FilmesMoura1.WebAPI.Interfaces;
 using FilmesMoura1.WebAPI.Models;
 
 namespace FilmesMoura1.WebAPI.Repositories;
 
 public class FilmeRepository : IFilmeRepository
 {
+    private readonly FilmeContext _context;
+
+    public FilmeRepository(FilmeContext context)
+    {
+        _context = context;
+    }
+
     public void AtualizarIdCorpo(Filme filmeAtualizado)
     {
         throw new NotImplementedException();
@@ -22,7 +30,18 @@ public class FilmeRepository : IFilmeRepository
 
     public void Cadastrar(Filme novoFilme)
     {
-        throw new NotImplementedException();
+        try
+        {
+            novoFilme.IdFilme = Guid.NewGuid().ToString();
+
+            _context.Filmes.Add(novoFilme);
+            _context.SaveChanges();
+        }
+        catch (Exception)
+        {
+
+            throw;
+        }
     }
 
     public void Deletar(Guid Id)

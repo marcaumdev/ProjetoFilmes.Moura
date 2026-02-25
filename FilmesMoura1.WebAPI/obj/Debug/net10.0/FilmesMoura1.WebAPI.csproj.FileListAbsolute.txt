@@ -154,3 +154,4 @@ C:\Users\Marcos Vinicius\Desktop\3SDEV - Moura\Projeto Filme\FilmesMoura1.WebAPI
 C:\Users\Marcos Vinicius\Desktop\3SDEV - Moura\Projeto Filme\FilmesMoura1.WebAPI\obj\Debug\net10.0\FilmesMoura1.WebAPI.pdb
 C:\Users\Marcos Vinicius\Desktop\3SDEV - Moura\Projeto Filme\FilmesMoura1.WebAPI\obj\Debug\net10.0\FilmesMoura1.WebAPI.genruntimeconfig.cache
 C:\Users\Marcos Vinicius\Desktop\3SDEV - Moura\Projeto Filme\FilmesMoura1.WebAPI\obj\Debug\net10.0\ref\FilmesMoura1.WebAPI.dll
+C:\Users\Marcos Vinicius\Desktop\3SDEV - Moura\Projeto Filme\FilmesMoura1.WebAPI\obj\Debug\net10.0\FilmesMoura1.WebAPI.sourcelink.json
