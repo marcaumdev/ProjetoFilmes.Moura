@@ -15,17 +15,57 @@ public class FilmeRepository : IFilmeRepository
 
     public void AtualizarIdCorpo(Filme filmeAtualizado)
     {
-        throw new NotImplementedException();
+        try
+        {
+            Filme filmeBuscado = _context.Filmes.Find(filmeAtualizado.IdFilme)!;
+
+            if(filmeBuscado != null)
+            {
+                filmeBuscado.Titulo = filmeAtualizado.Titulo;
+                filmeBuscado.IdGenero = filmeAtualizado.IdGenero;
+            }
+
+            _context.Filmes.Update(filmeBuscado!);
+            _context.SaveChanges();
+        }
+        catch (Exception)
+        {
+            throw;
+        }
     }
 
     public void AtualizarIdUrl(Guid Id, Filme filmeAtualizado)
     {
-        throw new NotImplementedException();
+        try
+        {
+            Filme filmeBuscado = _context.Filmes.Find(Id.ToString())!;
+            if(filmeBuscado != null)
+            {
+                filmeBuscado.Titulo = filmeAtualizado.Titulo;
+                filmeBuscado.IdGenero = filmeAtualizado.IdGenero;
+            }
+
+            _context.Filmes.Update(filmeBuscado!);
+            _context.SaveChanges();
+        }
+        catch (Exception)
+        {
+            throw;
+        }
     }
 
     public Filme BuscarPorId(Guid Id)
     {
-        throw new NotImplementedException();
+        try
+        {
+            Filme filmeBuscado = _context.Filmes.Find(Id.ToString())!;
+            return filmeBuscado;
+        }
+        catch (Exception)
+        {
+
+            throw;
+        }
     }
 
     public void Cadastrar(Filme novoFilme)
@@ -51,6 +91,15 @@ public class FilmeRepository : IFilmeRepository
 
     public List<Filme> Listar()
     {
-        throw new NotImplementedException();
+        try
+        {
+            List<Filme> listaFilmes = _context.Filmes.ToList();
+            return listaFilmes;
+        }
+        catch (Exception)
+        {
+
+            throw;
+        }
     }
 }

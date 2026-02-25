@@ -15,6 +15,32 @@ public class FilmeController : ControllerBase
         _filmeRepository = filmeRepository;
     }
 
+    [HttpGet]
+    public IActionResult Get()
+    {
+        try
+        {
+            return Ok(_filmeRepository.Listar());
+        }
+        catch (Exception erro)
+        {
+            return BadRequest(erro.Message);
+        }
+    }
+
+    [HttpGet("{id}")]
+    public IActionResult GetById(Guid id)
+    {
+        try
+        {
+            return Ok(_filmeRepository.BuscarPorId(id));
+        }
+        catch (Exception erro)
+        {
+            return BadRequest(erro.Message);
+        }
+    }
+
     [HttpPost]
     public IActionResult Post(Filme novoFilme)
     {
@@ -26,6 +52,34 @@ public class FilmeController : ControllerBase
         catch (Exception e)
         {
             return BadRequest(e.Message);
+        }
+    }
+
+    [HttpPut("{id}")]
+    public IActionResult Put(Guid id, Filme filme)
+    {
+        try
+        {
+            _filmeRepository.AtualizarIdUrl(id, filme);
+            return NoContent();
+        }
+        catch (Exception erro)
+        {
+            return BadRequest(erro.Message);
+        }
+    }
+
+    [HttpPut]
+    public IActionResult PutBody(Filme filme) 
+    {
+        try
+        {
+            _filmeRepository.AtualizarIdCorpo(filme);
+            return NoContent();
+        }
+        catch (Exception erro)
+        {
+            return BadRequest(erro.Message);
         }
     }
 }
