@@ -82,4 +82,20 @@ public class FilmeController : ControllerBase
             return BadRequest(erro.Message);
         }
     }
+
+    [HttpDelete("{id}")]
+    public IActionResult Delete(Guid id) 
+    {
+        try
+        {
+            _filmeRepository.Deletar(id);
+
+            return NoContent();
+        }
+        catch (Exception erro)
+        {
+
+            return BadRequest(erro.Message);
+        }
+    }
 }
